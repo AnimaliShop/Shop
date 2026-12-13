@@ -820,21 +820,24 @@
       else { ads.push({ name: 'تبلیغ جدید', price: 100000, available: true, discount: 0 }); persistAll(); renderAds(); renderAdminAds(); }
     }
 
-    function resetAll() {
-      if (!confirm('⚠️ هشدار! آیا مطمئن هستید؟\nتمام اکانت‌های ثبت شده، سفارش‌ها و تنظیمات پاک می‌شوند و پنل مدیریت غیرفعال می‌شود.')) return;
-      
-      // پاک کردن حافظه لوکال استوریج
-      localStorage.removeItem(LS_KEYS.users);
-      localStorage.removeItem(LS_KEYS.currentUser);
-      localStorage.removeItem(LS_KEYS.orders);
-      localStorage.removeItem(LS_KEYS.settings);
-      localStorage.removeItem(LS_KEYS.coinPacks);
-      localStorage.removeItem(LS_KEYS.accounts);
-      localStorage.removeItem(LS_KEYS.ads);
+function resetAll() {
+  if (!confirm('⚠️ آیا مطمئن هستید؟\nبا این کار اکانت‌های ثبت شده حذف می‌شوند و پنل مدیریت غیرفعال می‌شود. (قیمت‌ها و تنظیمات فروشگاه دست‌نخورده می‌مانند)')) return;
+  
+  // ۱. پاک کردن لیست اکانت‌ها و اکانت فعال
+  localStorage.removeItem(LS_KEYS.users);
+  localStorage.removeItem(LS_KEYS.currentUser);
+  
+  // ۲. ریست کردن متغیرها در حافظه
+  savedUsers = [];
+  currentUser = { username: '', rubika: '', gameId: '' };
+  
+  // ۳. غیرفعال کردن پنل مدیریت
+  isAdmin = false;
+  document.getElementById('bubbleAdmin').style.display = 'none';
 
-      alert('✅ تمام اطلاعات پاک شد. صفحه رفرش می‌شود.');
-      window.location.reload();
-    }
+  alert('✅ اکانت‌ها حذف شدند و پنل مدیریت غیرفعال شد. صفحه رفرش می‌شود.');
+  window.location.reload();
+}
 
     window.onload = function() {
       updateBubbleActive('shop');
