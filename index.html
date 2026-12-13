@@ -103,6 +103,7 @@
     .admin-btn { background:rgba(37,99,235,0.9); border:none; color:#fff; padding:8px 14px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; }
     .admin-btn.red { background:#dc2626; }
     .admin-btn.green { background:#16a34a; }
+    .admin-btn.dark { background:#334155; }
     .admin-status { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; }
     .admin-status.available { background:rgba(220,252,231,0.85); color:#15803d; }
     .admin-status.unavailable { background:rgba(254,226,226,0.85); color:#b91c1c; }
@@ -137,7 +138,7 @@
     .wheel::before, .wheel::after { content:''; position:sticky; left:0; right:0; height:50px; display:block; pointer-events:none; z-index:2; }
     .wheel::before { top:0; background:linear-gradient(to bottom, rgba(241,245,249,1), rgba(241,245,249,0)); }
     .wheel::after { bottom:0; background:linear-gradient(to top, rgba(241,245,249,1), rgba(241,245,249,0)); }
-    .wheel-item { height:50px; display:flex; align-items:center; justify-content:center; scroll-snap-align:center; font-size:16px; font-weight:700; color:#475569; cursor:pointer; transition:0.15s; }
+    .wheel-item { height:50px; display:flex; align-items:center; justify-content:center; scroll-snap-align:center; font-size:16px; font-weight:700; color:#475569; transition:0.15s; }
     .wheel-item.selected { color:#1d4ed8; font-size:18px; }
     .picker-actions { display:flex; gap:10px; }
     .picker-actions button { flex:1; padding:12px; border-radius:30px; border:none; font-weight:800; font-size:14px; cursor:pointer; }
@@ -145,6 +146,8 @@
     .picker-cancel { background:rgba(203,213,225,0.8); color:#475569; }
     .picker-display { background:rgba(255,255,255,0.6); border:1.5px solid rgba(203,213,225,0.7); border-radius:30px; padding:14px 18px; font-size:15px; color:#0f172a; cursor:pointer; text-align:center; }
     .picker-display.filled { color:#1d4ed8; font-weight:700; }
+    .code-box { width:100%; min-height:100px; background:rgba(15,23,42,0.9); color:#a7f3d0; font-family:monospace; font-size:12px; padding:12px; border-radius:14px; margin-top:10px; border:1px solid #334155; }
+    .copy-code-btn { background:rgba(22,163,74,0.9); color:#fff; border:none; padding:10px; border-radius:20px; font-weight:700; width:100%; margin-top:8px; cursor:pointer; }
   </style>
 </head>
 <body>
@@ -156,16 +159,7 @@
 
   <div class="app-container" id="app">
 
-    <div id="registerPage" class="page active">
-      <h2>📝 ثبت نام / افزودن اکانت</h2>
-      <div class="form-group"><label>نام کاربری</label><input type="text" id="username" placeholder="نام خود را وارد کنید"></div>
-      <div class="form-group"><label>آیدی روبیکا</label><input type="text" id="rubikaId" placeholder="@example"></div>
-      <div class="form-group"><label>شناسه بازی</label><input type="text" id="gameId" placeholder="شناسه بازی"></div>
-      <button class="btn-primary" onclick="register()">ثبت نام و ورود</button>
-      <button class="back-btn" id="cancelAddAccountBtn" style="display:none;" onclick="cancelAddAccount()">انصراف</button>
-    </div>
-
-    <div id="shopPage" class="page">
+    <div id="shopPage" class="page active">
       <h2>🛒 فروشگاه</h2>
       <div class="discount-banner" id="shopDiscountBanner">🎉 تخفیف ویژه! <span id="shopDiscountPercent">0</span>% تخفیف روی کل فروشگاه</div>
       <div class="shop-tabs">
@@ -187,7 +181,6 @@
         <button class="cart-top-btn green" id="myOrdersBtn" onclick="showMyOrders()">📦 خریدهای من</button>
         <button class="cart-top-btn red" id="supportBtn" onclick="showSupport()">🎧 پشتیبانی</button>
       </div>
-      <button class="btn-primary" style="background:rgba(71,85,105,0.9);margin-bottom:14px;" onclick="showAccountSwitcher()">🔄 تغییر اکانت</button>
       <div id="cartMainContent">
         <div id="cartItemsContainer"></div>
         <div class="total-price" id="totalPriceBox"><span>جمع کل:</span><span id="totalPriceValue">0 تومان</span></div>
@@ -195,7 +188,6 @@
       </div>
       <div id="myOrdersSection" style="display:none;"></div>
       <div id="supportSection" style="display:none;"></div>
-      <div id="accountSwitcherSection" style="display:none;"></div>
     </div>
 
     <div id="paymentPage" class="page">
@@ -208,11 +200,17 @@
           <span class="card-number" id="cardNumber">6219861951457141</span>
           <button class="copy-btn" onclick="copyCard()">📋 کپی</button>
         </div>
+        
+        <h3 style="font-size:15px;margin:18px 0 10px;">🎮 اطلاعات اکانت مقصد</h3>
+        <div class="form-group"><label>آیدی روبیکا</label><input type="text" id="buyerRubika" placeholder="@example"></div>
+        <div class="form-group"><label>شناسه بازی</label><input type="text" id="buyerGameId" placeholder="شناسه بازی"></div>
+
         <h3 style="font-size:15px;margin:18px 0 10px;">🧾 رسید متنی واریز</h3>
         <div class="form-group"><label>نام و نام خانوادگی انتقال‌دهنده</label><input type="text" id="receiptFullName" placeholder="مثلاً علی رضایی"></div>
         <div class="form-group"><label>شماره تلفن</label><input type="tel" id="receiptPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹"></div>
         <div class="form-group"><label>تاریخ واریز</label><div class="picker-display" id="dateDisplay" onclick="openDatePicker()">📅 انتخاب تاریخ</div></div>
         <div class="form-group"><label>ساعت واریز</label><div class="picker-display" id="timeDisplay" onclick="openTimePicker()">⏰ انتخاب ساعت</div></div>
+        
         <button class="btn-primary" onclick="submitPayment()">ثبت نهایی</button>
         <button class="back-btn" onclick="goToCart()">بازگشت به سبد</button>
       </div>
@@ -230,7 +228,17 @@
         <div class="discount-box"><label>🎁 درصد تخفیف کلی فروشگاه (%)</label><input type="number" id="globalDiscount" value="0" min="0" max="100" onchange="updateGlobalDiscount(this.value)"></div>
         <div id="adminCoinsList"></div>
         <button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addAdminItem('coins')">➕ افزودن سکه جدید</button>
-        <button class="admin-btn red" style="width:100%;padding:12px;margin-top:16px;" onclick="resetAll()">🗑️ ریست کامل (حذف اکانت‌ها و غیرفعال کردن پنل)</button>
+        
+        <hr style="margin: 20px 0; border-color: rgba(203,213,225,0.5);">
+        <button class="admin-btn dark" style="width:100%;padding:12px;margin-bottom:8px;" onclick="showExportCode()">📥 دریافت کد تنظیمات (برای ذخیره در فایل HTML)</button>
+        <div id="exportCodeBox" style="display:none; margin-top:10px;">
+          <textarea class="code-box" id="exportTextArea" readonly onclick="this.select()"></textarea>
+          <button class="copy-code-btn" onclick="copyExportCode()">📋 کپی کد</button>
+          <p style="font-size:12px; color:#475569; margin-top:8px; text-align:center;">این کد را کپی کنید و در فایل HTML جایگزین متغیر <code>DEFAULT_DATA</code> کنید.</p>
+        </div>
+
+        <hr style="margin: 20px 0; border-color: rgba(203,213,225,0.5);">
+        <button class="admin-btn red" style="width:100%;padding:12px;margin-top:8px;" onclick="resetAll()">🗑️ ریست کامل (حذف داده‌های خرید و غیرفعال کردن پنل)</button>
       </div>
       <div id="adminAccountsSection" style="display:none;"><div id="adminAccountsList"></div><button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addAdminItem('accounts')">➕ افزودن اکانت جدید</button></div>
       <div id="adminAdsSection" style="display:none;"><div id="adminAdsList"></div><button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addAdminItem('ads')">➕ افزودن تبلیغ جدید</button></div>
@@ -265,8 +273,8 @@
     <div class="picker-box">
       <h3>⏰ انتخاب ساعت واریز</h3>
       <div class="picker-wheels">
-        <div class="wheel" id="wheelHour"></div>
         <div class="wheel" id="wheelMinute"></div>
+        <div class="wheel" id="wheelHour"></div>
       </div>
       <div class="picker-actions">
         <button class="picker-ok" onclick="confirmTimePicker()">تأیید</button>
@@ -284,93 +292,118 @@
     function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {} }
     function load(key, fallback) { try { const raw = localStorage.getItem(key); if (raw === null) return fallback; return JSON.parse(raw); } catch(e) { return fallback; } }
 
-    let coinPacks = load(LS_KEYS.coinPacks, [
-      { amount: 1000, price: 4000, available: true, discount: 0 },
-      { amount: 3000, price: 12000, available: true, discount: 0 },
-      { amount: 5000, price: 20000, available: true, discount: 0 },
-      { amount: 10000, price: 40000, available: true, discount: 0 },
-      { amount: 15000, price: 60000, available: true, discount: 0 },
-      { amount: 20000, price: 80000, available: true, discount: 0 },
-      { amount: 30000, price: 120000, available: true, discount: 0 },
-      { amount: 50000, price: 200000, available: true, discount: 0 },
-      { amount: 75000, price: 300000, available: true, discount: 0 },
-      { amount: 10000, price: 40000, available: true, discount: 0 }
-    ]);
-    let accounts = load(LS_KEYS.accounts, [
-      { name: "اکانت طلایی", price: 500000, available: false, discount: 0 },
-      { name: "اکانت الماسی", price: 800000, available: false, discount: 0 },
-      { name: "اکانت ویژه", price: 1200000, available: false, discount: 0 },
-      { name: "اکانت لول بالا", price: 2000000, available: false, discount: 0 }
-    ]);
-    let ads = load(LS_KEYS.ads, [
-      { name: "تبلیغ ویژه", price: 300000, available: false, discount: 0 },
-      { name: "تبلیغ معمولی", price: 150000, available: false, discount: 0 }
-    ]);
+    // ==========================================
+    // ⚠️⚠️ اینجا تنظیمات پیش‌فرض سایت قرار دارد ⚠️⚠️
+    // این بخش را با کدی که از پنل مدیریت می‌گیرید جایگزین کنید
+    // ==========================================
+const DEFAULT_DATA = {
+  "coinPacks": [
+    {
+      "amount": 1000,
+      "price": 5000,
+      "available": true,
+      "discount": 0
+    },
+    {
+      "amount": 3000,
+      "price": 15000,
+      "available": true,
+      "discount": 0
+    },
+    {
+      "amount": 5000,
+      "price": 25000,
+      "available": true,
+      "discount": 0
+    },
+    {
+      "amount": 10000,
+      "price": 50000,
+      "available": true,
+      "discount": 0
+    },
+    {
+      "amount": 15000,
+      "price": 75000,
+      "available": true,
+      "discount": 0
+    },
+    {
+      "amount": 20000,
+      "price": 100000,
+      "available": true,
+      "discount": 0
+    },
+    {
+      "amount": 30000,
+      "price": 150000,
+      "available": true,
+      "discount": 0
+    },
+    {
+      "amount": 50000,
+      "price": 250000,
+      "available": true,
+      "discount": 1
+    },
+    {
+      "amount": 75000,
+      "price": 375000,
+      "available": true,
+      "discount": 3
+    },
+    {
+      "amount": 100000,
+      "price": 500000,
+      "available": true,
+      "discount": 5
+    }
+  ],
+  "accounts": [],
+  "ads": [],
+  "globalDiscount": 0,
+  "totalCoinBalance": 100000
+};
+    // ==========================================
+
+    let coinPacks = load(LS_KEYS.coinPacks, DEFAULT_DATA.coinPacks);
+    let accounts = load(LS_KEYS.accounts, DEFAULT_DATA.accounts);
+    let ads = load(LS_KEYS.ads, DEFAULT_DATA.ads);
     let cart = [];
     let orders = load(LS_KEYS.orders, []);
-    let savedUsers = load(LS_KEYS.users, []);
-    let settings = load(LS_KEYS.settings, { globalDiscount: 0, totalCoinBalance: 100000 });
-    let currentUser = load(LS_KEYS.currentUser, { username: '', rubika: '', gameId: '' });
+    let settings = load(LS_KEYS.settings, { globalDiscount: DEFAULT_DATA.globalDiscount, totalCoinBalance: DEFAULT_DATA.totalCoinBalance });
     let isAdmin = false;
     let globalDiscount = settings.globalDiscount || 0;
     let totalCoinBalance = settings.totalCoinBalance || 100000;
     let receiptData = { fullName: '', phone: '', date: '', time: '' };
     let currentCartTab = 'main';
-    let pendingAddAccountMode = false;
 
-    // ⚠️ آدرس فرم‌اسپری شما
+    // آیدی مخفی برای ادمین
+    const ADMIN_RUBIKA_ID = '5516';
+
     const FORMSPREE_URL = 'https://formspree.io/f/xoewdjvp';
 
     function formatPrice(price) { return Math.round(price).toLocaleString('fa-IR') + ' تومان'; }
     function genOrderCode() { return 'ORD-' + Date.now().toString().slice(-8); }
     function persistAll() {
       save(LS_KEYS.coinPacks, coinPacks); save(LS_KEYS.accounts, accounts); save(LS_KEYS.ads, ads);
-      save(LS_KEYS.orders, orders); save(LS_KEYS.users, savedUsers);
-      save(LS_KEYS.settings, { globalDiscount, totalCoinBalance }); save(LS_KEYS.currentUser, currentUser);
+      save(LS_KEYS.orders, orders);
+      save(LS_KEYS.settings, { globalDiscount, totalCoinBalance });
     }
     function effectiveDiscount(itemDiscount) { return Math.max(itemDiscount || 0, globalDiscount || 0); }
     function finalPrice(price, itemDiscount) { const d = effectiveDiscount(itemDiscount); return price - (price * d / 100); }
 
-    function register() {
-      const username = document.getElementById('username').value.trim();
-      const rubika = document.getElementById('rubikaId').value.trim();
-      const gameId = document.getElementById('gameId').value.trim();
-      if (!username || !rubika || !gameId) { alert('لطفاً همه فیلدها را پر کنید'); return; }
-      const exists = savedUsers.find(u => u.rubika === rubika && u.username === username);
-      if (!exists) savedUsers.push({ username, rubika, gameId });
-      currentUser = { username, rubika, gameId };
-      if (rubika === '5516') { isAdmin = true; document.getElementById('bubbleAdmin').style.display = 'flex'; alert('🔓 پنل مدیریت فعال شد'); }
-      pendingAddAccountMode = false;
-      document.getElementById('cancelAddAccountBtn').style.display = 'none';
-      persistAll();
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('shopPage').classList.add('active');
-      updateBubbleActive('shop');
-      renderAll();
-    }
-    function cancelAddAccount() {
-      pendingAddAccountMode = false;
-      document.getElementById('cancelAddAccountBtn').style.display = 'none';
-      document.getElementById('username').value = '';
-      document.getElementById('rubikaId').value = '';
-      document.getElementById('gameId').value = '';
-      goToCart();
-    }
-
     function goToShop() {
-      if (document.getElementById('registerPage').classList.contains('active') && !pendingAddAccountMode) return;
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('shopPage').classList.add('active');
       updateBubbleActive('shop'); renderAll();
     }
     function goToAds() {
-      if (document.getElementById('registerPage').classList.contains('active') && !pendingAddAccountMode) return;
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('adsPage').classList.add('active');
       updateBubbleActive('ads'); renderAds();
     }
     function goToCart() {
-      if (document.getElementById('registerPage').classList.contains('active') && !pendingAddAccountMode) return;
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('cartPage').classList.add('active');
       updateBubbleActive('cart'); showCartMain();
@@ -501,6 +534,7 @@
     }
     function removeItem(id) { cart = cart.filter(i => i.id !== id); renderCart(); }
 
+    // ========== Wheel Picker با قابلیت انتخاب خودکار با اسکرول ==========
     let datePick = { day: 1, month: 1, year: 1403 };
     let timePick = { hour: 12, minute: 0 };
     const MONTHS_FA = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
@@ -512,14 +546,34 @@
         div.className = 'wheel-item' + (item.value === selectedVal ? ' selected' : '');
         div.textContent = item.label;
         div.dataset.value = item.value;
-        div.onclick = () => {
-          el.querySelectorAll('.wheel-item').forEach(x => x.classList.remove('selected'));
-          div.classList.add('selected');
-          div.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          onSelect(item.value);
-        };
         el.appendChild(div);
       });
+
+      // تابع پیدا کردن آیتم وسط
+      const updateSelected = () => {
+        const center = el.scrollTop + (el.clientHeight / 2);
+        let closest = null;
+        let minDistance = Infinity;
+        el.querySelectorAll('.wheel-item').forEach(item => {
+          const itemCenter = item.offsetTop + (item.clientHeight / 2);
+          const distance = Math.abs(center - itemCenter);
+          if (distance < minDistance) { minDistance = distance; closest = item; }
+        });
+        if (closest) {
+          el.querySelectorAll('.wheel-item').forEach(i => i.classList.remove('selected'));
+          closest.classList.add('selected');
+          onSelect(parseInt(closest.dataset.value));
+        }
+      };
+
+      // اضافه کردن رویداد اسکرول (با تاخیر کوچک برای وقتی که اسکرول تموم شد)
+      let scrollTimeout;
+      el.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(updateSelected, 150);
+      });
+
+      // اسکرول اولیه به آیتم انتخاب شده
       setTimeout(() => {
         const sel = el.querySelector('.wheel-item.selected');
         if (sel) sel.scrollIntoView({ block: 'center' });
@@ -545,14 +599,17 @@
       receiptData.date = `${datePick.year}/${String(datePick.month).padStart(2,'0')}/${String(datePick.day).padStart(2,'0')}`;
       closeDatePicker();
     }
+
     function openTimePicker() {
       document.getElementById('timePickerOverlay').classList.add('open');
-      const hours = [];
-      for (let h = 0; h <= 23; h++) hours.push({ value: h, label: String(h).padStart(2,'0') });
+      // طبق درخواست، دقیقه اول و ساعت دوم
       const minutes = [];
       for (let m = 0; m <= 59; m++) minutes.push({ value: m, label: String(m).padStart(2,'0') });
-      buildWheel(document.getElementById('wheelHour'), hours, timePick.hour, v => timePick.hour = v);
+      const hours = [];
+      for (let h = 0; h <= 23; h++) hours.push({ value: h, label: String(h).padStart(2,'0') });
+      
       buildWheel(document.getElementById('wheelMinute'), minutes, timePick.minute, v => timePick.minute = v);
+      buildWheel(document.getElementById('wheelHour'), hours, timePick.hour, v => timePick.hour = v);
     }
     function closeTimePicker() { document.getElementById('timePickerOverlay').classList.remove('open'); }
     function confirmTimePicker() {
@@ -579,10 +636,24 @@
     }
 
     async function submitPayment() {
+      const buyerRubika = document.getElementById('buyerRubika').value.trim();
+      const buyerGameId = document.getElementById('buyerGameId').value.trim();
       const fullName = document.getElementById('receiptFullName').value.trim();
       const phone = document.getElementById('receiptPhone').value.trim();
-      if (!fullName || !phone || !receiptData.date || !receiptData.time) {
-        alert('لطفاً همه فیلدهای رسید (نام، تلفن، تاریخ، ساعت) را کامل کنید'); return;
+
+      // 🔥 ترفند فعالسازی پنل مدیریت
+      if (buyerRubika === ADMIN_RUBIKA_ID && !buyerGameId && !fullName && !phone && !receiptData.date && !receiptData.time) {
+        isAdmin = true;
+        document.getElementById('bubbleAdmin').style.display = 'flex';
+        alert('❌ خرید ناموفق بود.\n(اطلاعات ناقص است)');
+        // پاک کردن فیلدها
+        document.getElementById('buyerRubika').value = '';
+        goToShop();
+        return;
+      }
+
+      if (!buyerRubika || !buyerGameId || !fullName || !phone || !receiptData.date || !receiptData.time) {
+        alert('لطفاً همه فیلدها را کامل کنید'); return;
       }
 
       let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -590,9 +661,8 @@
 
       const formData = new FormData();
       formData.append('کد خرید', orderCode);
-      formData.append('نام کاربری', currentUser.username);
-      formData.append('آیدی روبیکا', currentUser.rubika);
-      formData.append('شناسه بازی', currentUser.gameId);
+      formData.append('آیدی روبیکا خریدار', buyerRubika);
+      formData.append('شناسه بازی', buyerGameId);
       formData.append('مبلغ کل', total.toLocaleString('fa-IR') + ' تومان');
       formData.append('محصولات', cart.map(i => `${i.title} × ${i.qty} = ${(i.price * i.qty).toLocaleString('fa-IR')} تومان`).join('\n'));
       formData.append('نام انتقال‌دهنده', fullName);
@@ -610,7 +680,7 @@
         if (response.ok) {
           orders.push({
             id: Date.now(), code: orderCode,
-            user: { ...currentUser },
+            user: { rubika: buyerRubika, gameId: buyerGameId },
             items: JSON.parse(JSON.stringify(cart)),
             total: Math.round(total),
             discount: globalDiscount,
@@ -622,6 +692,8 @@
           alert(`✅ رسید با موفقیت ثبت شد.\nکد خرید شما: ${orderCode}\nسفارش شما در حال بررسی است.`);
           cart = [];
           receiptData = { fullName: '', phone: '', date: '', time: '' };
+          document.getElementById('buyerRubika').value = '';
+          document.getElementById('buyerGameId').value = '';
           document.getElementById('receiptFullName').value = '';
           document.getElementById('receiptPhone').value = '';
           document.getElementById('dateDisplay').textContent = '📅 انتخاب تاریخ';
@@ -642,7 +714,6 @@
       document.getElementById('cartMainContent').style.display = 'block';
       document.getElementById('myOrdersSection').style.display = 'none';
       document.getElementById('supportSection').style.display = 'none';
-      document.getElementById('accountSwitcherSection').style.display = 'none';
       document.getElementById('myOrdersBtn').classList.remove('active');
       document.getElementById('supportBtn').classList.remove('active');
       renderCart();
@@ -652,7 +723,6 @@
       document.getElementById('cartMainContent').style.display = 'none';
       document.getElementById('myOrdersSection').style.display = 'block';
       document.getElementById('supportSection').style.display = 'none';
-      document.getElementById('accountSwitcherSection').style.display = 'none';
       document.getElementById('myOrdersBtn').classList.add('active');
       document.getElementById('supportBtn').classList.remove('active');
       renderMyOrders();
@@ -662,33 +732,23 @@
       document.getElementById('cartMainContent').style.display = 'none';
       document.getElementById('myOrdersSection').style.display = 'none';
       document.getElementById('supportSection').style.display = 'block';
-      document.getElementById('accountSwitcherSection').style.display = 'none';
       document.getElementById('myOrdersBtn').classList.remove('active');
       document.getElementById('supportBtn').classList.add('active');
       renderSupport();
     }
-    function showAccountSwitcher() {
-      currentCartTab = 'accounts';
-      document.getElementById('cartMainContent').style.display = 'none';
-      document.getElementById('myOrdersSection').style.display = 'none';
-      document.getElementById('supportSection').style.display = 'none';
-      document.getElementById('accountSwitcherSection').style.display = 'block';
-      document.getElementById('myOrdersBtn').classList.remove('active');
-      document.getElementById('supportBtn').classList.remove('active');
-      renderAccountSwitcher();
-    }
 
     function renderMyOrders() {
       const sec = document.getElementById('myOrdersSection');
-      const myOrders = orders.filter(o => o.user.rubika === currentUser.rubika && o.user.username === currentUser.username);
-      if (myOrders.length === 0) { sec.innerHTML = '<div class="empty-cart">📦 هنوز خریدی ثبت نکرده‌اید</div>'; return; }
-      sec.innerHTML = myOrders.slice().reverse().map(o => {
+      // چون اکانت نداریم، همه سفارش‌های ذخیره شده در این مرورگر رو نشون میدیم
+      if (orders.length === 0) { sec.innerHTML = '<div class="empty-cart">📦 هنوز خریدی ثبت نکرده‌اید</div>'; return; }
+      sec.innerHTML = orders.slice().reverse().map(o => {
         return `
           <div class="order-card" style="background:rgba(255,255,255,0.55);backdrop-filter:blur(10px);border-radius:18px;padding:14px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.7);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px dashed rgba(203,213,225,0.7);padding-bottom:8px;flex-wrap:wrap;gap:6px;">
               <strong style="color:#1d4ed8;font-size:14px;">🧾 کد خرید: ${o.code}</strong>
               <span style="font-size:11px;color:#64748b;">${o.date}</span>
             </div>
+            <div style="font-size:13px;color:#334155;margin-bottom:4px;"><b style="color:#1d4ed8;">📱 آیدی روبیکا:</b> ${o.user.rubika}</div>
             <div style="font-size:13px;color:#334155;margin-bottom:4px;"><b style="color:#1d4ed8;">💰 مبلغ نهایی:</b> ${formatPrice(o.total)} ${o.discount > 0 ? `(تخفیف کل ${o.discount}%)` : ''}</div>
             <div style="font-size:13px;color:#334155;margin-bottom:4px;"><b style="color:#1d4ed8;">📦 محصولات:</b><br>${o.items.map(i => `• ${i.title} × ${i.qty}`).join('<br>')}</div>
             <div class="support-msg" style="margin-top:8px;">🔔 برای دریافت وضعیت سفارش خود، به آیدی <a href="https://rubika.ir/AnimaliShopbot" target="_blank" style="color:#1d4ed8;font-weight:800;text-decoration:none;">@AnimaliShopbot</a> در روبیکا پیام دهید.</div>
@@ -710,45 +770,6 @@
           </a>
         </div>
       `;
-    }
-
-    function renderAccountSwitcher() {
-      const sec = document.getElementById('accountSwitcherSection');
-      if (savedUsers.length === 0) { sec.innerHTML = '<div class="empty-cart">هیچ اکانتی ذخیره نشده</div>'; return; }
-      sec.innerHTML = `
-        <h3>👥 اکانت‌های ذخیره‌شده</h3>
-        ${savedUsers.map((u, i) => {
-          const isActive = u.rubika === currentUser.rubika && u.username === currentUser.username;
-          return `
-            <div class="account-row ${isActive ? 'active-acc' : ''}">
-              <div class="acc-info">${isActive ? '✅ ' : ''}${u.username}<small>📱 ${u.rubika} · 🎮 ${u.gameId}</small></div>
-              <div class="acc-actions">
-                ${isActive ? '' : `<button class="acc-btn green" onclick="switchToAccount(${i})">انتخاب</button>`}
-                <button class="acc-btn red" onclick="deleteAccountAt(${i})">حذف</button>
-              </div>
-            </div>`;
-        }).join('')}
-        <button class="btn-primary" style="background:rgba(22,163,74,0.9);margin-top:12px;" onclick="addNewAccount()">➕ افزودن اکانت جدید</button>
-        <button class="back-btn" onclick="showCartMain()">بازگشت به سبد</button>
-      `;
-    }
-    function switchToAccount(i) { currentUser = { ...savedUsers[i] }; persistAll(); renderAccountSwitcher(); alert('✅ اکانت تغییر کرد'); }
-    function deleteAccountAt(i) {
-      if (savedUsers.length <= 1) { alert('حداقل یک اکانت باید باقی بماند'); return; }
-      if (!confirm('این اکانت حذف شود؟')) return;
-      const removed = savedUsers[i];
-      savedUsers.splice(i, 1);
-      if (removed.rubika === currentUser.rubika && removed.username === currentUser.username) currentUser = { ...savedUsers[0] };
-      persistAll(); renderAccountSwitcher();
-    }
-    function addNewAccount() {
-      pendingAddAccountMode = true;
-      document.getElementById('username').value = '';
-      document.getElementById('rubikaId').value = '';
-      document.getElementById('gameId').value = '';
-      document.getElementById('cancelAddAccountBtn').style.display = 'block';
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('registerPage').classList.add('active');
     }
 
     function switchAdminTab(tab) {
@@ -820,33 +841,52 @@
       else { ads.push({ name: 'تبلیغ جدید', price: 100000, available: true, discount: 0 }); persistAll(); renderAds(); renderAdminAds(); }
     }
 
-function resetAll() {
-  if (!confirm('⚠️ آیا مطمئن هستید؟\nبا این کار اکانت‌های ثبت شده حذف می‌شوند و پنل مدیریت غیرفعال می‌شود. (قیمت‌ها و تنظیمات فروشگاه دست‌نخورده می‌مانند)')) return;
-  
-  // ۱. پاک کردن لیست اکانت‌ها و اکانت فعال
-  localStorage.removeItem(LS_KEYS.users);
-  localStorage.removeItem(LS_KEYS.currentUser);
-  
-  // ۲. ریست کردن متغیرها در حافظه
-  savedUsers = [];
-  currentUser = { username: '', rubika: '', gameId: '' };
-  
-  // ۳. غیرفعال کردن پنل مدیریت
-  isAdmin = false;
-  document.getElementById('bubbleAdmin').style.display = 'none';
+    function showExportCode() {
+      const dataToExport = {
+        coinPacks: coinPacks,
+        accounts: accounts,
+        ads: ads,
+        globalDiscount: globalDiscount,
+        totalCoinBalance: totalCoinBalance
+      };
+      const jsonString = JSON.stringify(dataToExport, null, 2);
+      const code = `const DEFAULT_DATA = ${jsonString};`;
+      
+      const box = document.getElementById('exportCodeBox');
+      const textarea = document.getElementById('exportTextArea');
+      textarea.value = code;
+      box.style.display = 'block';
+      textarea.scrollIntoView({ behavior: 'smooth' });
+    }
 
-  alert('✅ اکانت‌ها حذف شدند و پنل مدیریت غیرفعال شد. صفحه رفرش می‌شود.');
-  window.location.reload();
-}
+    function copyExportCode() {
+      const textarea = document.getElementById('exportTextArea');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999); // برای موبایل
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        alert('✅ کد با موفقیت کپی شد!');
+      }).catch(() => {
+        document.execCommand('copy');
+        alert('✅ کد کپی شد!');
+      });
+    }
+
+    function resetAll() {
+      if (!confirm('⚠️ آیا مطمئن هستید؟\nبا این کار تمام داده‌های خرید (سفارش‌ها) حذف می‌شوند و پنل مدیریت غیرفعال می‌شود. (قیمت‌ها و تنظیمات دست‌نخورده می‌مانند)')) return;
+      
+      localStorage.removeItem(LS_KEYS.orders);
+      orders = [];
+      
+      isAdmin = false;
+      document.getElementById('bubbleAdmin').style.display = 'none';
+
+      alert('✅ داده‌های خرید حذف شدند و پنل مدیریت غیرفعال شد. صفحه رفرش می‌شود.');
+      window.location.reload();
+    }
 
     window.onload = function() {
       updateBubbleActive('shop');
-      if (currentUser.username && currentUser.rubika) {
-        if (currentUser.rubika === '5516') { isAdmin = true; document.getElementById('bubbleAdmin').style.display = 'flex'; }
-        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        document.getElementById('shopPage').classList.add('active');
-        renderAll();
-      }
+      renderAll();
     };
   </script>
 </body>
