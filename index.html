@@ -106,38 +106,19 @@
     .admin-status { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; }
     .admin-status.available { background:rgba(220,252,231,0.85); color:#15803d; }
     .admin-status.unavailable { background:rgba(254,226,226,0.85); color:#b91c1c; }
-    .order-card { background:rgba(255,255,255,0.55); backdrop-filter:blur(10px); border-radius:18px; padding:14px; margin-bottom:12px; border:1px solid rgba(255,255,255,0.7); }
-    .order-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px dashed rgba(203,213,225,0.7); padding-bottom:8px; flex-wrap:wrap; gap:6px; }
-    .order-header strong { color:#1d4ed8; font-size:14px; }
-    .order-row { font-size:13px; color:#334155; margin-bottom:4px; }
-    .order-row b { color:#1d4ed8; }
     .coin-balance-box { background:rgba(241,245,249,0.6); backdrop-filter:blur(8px); border-radius:20px; padding:14px; border:1.5px solid rgba(203,213,225,0.6); margin-bottom:14px; }
     .coin-balance-box label { font-size:13px; font-weight:700; color:#334155; display:block; margin-bottom:6px; }
     .coin-balance-box input { width:100%; padding:10px 14px; border:1.5px solid rgba(203,213,225,0.7); border-radius:20px; font-size:15px; outline:none; background:rgba(255,255,255,0.6); }
     .discount-box { background:rgba(254,243,199,0.6); backdrop-filter:blur(8px); border-radius:20px; padding:14px; border:1.5px solid rgba(245,158,11,0.6); margin-bottom:14px; }
     .discount-box label { font-size:13px; font-weight:700; color:#92400e; display:block; margin-bottom:6px; }
     .discount-box input { width:100%; padding:10px 14px; border:1.5px solid rgba(245,158,11,0.6); border-radius:20px; font-size:15px; outline:none; background:rgba(255,255,255,0.6); }
-    .receipt-modal { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.5); backdrop-filter:blur(4px); z-index:200; align-items:center; justify-content:center; padding:16px; }
-    .receipt-modal.open { display:flex; }
-    .receipt-modal-content { background:rgba(255,255,255,0.9); backdrop-filter:blur(20px); border-radius:28px; padding:20px; max-width:460px; width:100%; border:1px solid rgba(255,255,255,0.7); max-height:90vh; overflow-y:auto; }
-    .receipt-modal-content h3 { color:#5b5560; margin-bottom:16px; }
     .cart-top-btns { display:flex; gap:10px; margin-bottom:16px; }
     .cart-top-btn { flex:1; padding:12px; border-radius:30px; border:none; font-weight:800; font-size:14px; cursor:pointer; color:#fff; }
     .cart-top-btn.green { background:rgba(22,163,74,0.9); }
     .cart-top-btn.green.active { background:rgba(21,128,61,0.95); }
     .cart-top-btn.red { background:rgba(220,38,38,0.9); }
     .cart-top-btn.red.active { background:rgba(185,28,28,0.95); }
-    .status-badge { display:inline-block; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700; margin-top:4px; }
-    .status-pending { background:rgba(254,243,199,0.85); color:#92400e; }
-    .status-paid { background:rgba(220,252,231,0.85); color:#15803d; }
-    .status-rejected { background:rgba(254,226,226,0.85); color:#b91c1c; }
-    .status-delayed { background:rgba(255,237,213,0.85); color:#c2410c; }
     .support-msg { background:rgba(248,250,252,0.7); border-radius:14px; padding:10px 14px; margin-top:8px; border:1px dashed rgba(203,213,225,0.7); font-size:13px; color:#475569; }
-    .ticket-card { background:rgba(255,255,255,0.55); backdrop-filter:blur(10px); border-radius:16px; padding:12px; margin-bottom:10px; border:1px solid rgba(255,255,255,0.7); }
-    .ticket-card .ticket-title { font-weight:800; color:#1d4ed8; font-size:14px; margin-bottom:4px; }
-    .ticket-card .ticket-meta { font-size:12px; color:#64748b; margin-bottom:6px; }
-    .ticket-card .ticket-body { font-size:13px; color:#334155; background:rgba(248,250,252,0.7); padding:8px; border-radius:10px; }
-    .ticket-reply { background:rgba(239,246,255,0.85); border-radius:10px; padding:8px 12px; margin-top:8px; font-size:13px; color:#1e40af; border-right:3px solid #2563eb; }
     .account-row { display:flex; align-items:center; justify-content:space-between; background:rgba(248,250,252,0.6); backdrop-filter:blur(8px); border-radius:14px; padding:10px 14px; margin-bottom:8px; border:1.5px solid rgba(203,213,225,0.6); }
     .account-row .acc-info { font-size:13px; font-weight:700; color:#334155; }
     .account-row .acc-info small { display:block; color:#64748b; font-weight:500; font-size:11px; margin-top:2px; }
@@ -243,19 +224,16 @@
         <button class="admin-tab active" onclick="switchAdminTab('coins')">سکه</button>
         <button class="admin-tab" onclick="switchAdminTab('accounts')">اکانت</button>
         <button class="admin-tab" onclick="switchAdminTab('ads')">تبلیغات</button>
-        <button class="admin-tab" onclick="switchAdminTab('orders')">سفارش‌ها</button>
-        <button class="admin-tab" onclick="switchAdminTab('tickets')">تیکت‌ها</button>
       </div>
       <div id="adminCoinsSection">
         <div class="coin-balance-box"><label>💰 موجودی کل سکه من (برای فروش)</label><input type="number" id="totalCoinBalance" value="100000" onchange="updateTotalCoinBalance(this.value)"></div>
         <div class="discount-box"><label>🎁 درصد تخفیف کلی فروشگاه (%)</label><input type="number" id="globalDiscount" value="0" min="0" max="100" onchange="updateGlobalDiscount(this.value)"></div>
         <div id="adminCoinsList"></div>
         <button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addAdminItem('coins')">➕ افزودن سکه جدید</button>
+        <button class="admin-btn red" style="width:100%;padding:12px;margin-top:16px;" onclick="resetAll()">🗑️ ریست کامل (حذف اکانت‌ها و غیرفعال کردن پنل)</button>
       </div>
       <div id="adminAccountsSection" style="display:none;"><div id="adminAccountsList"></div><button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addAdminItem('accounts')">➕ افزودن اکانت جدید</button></div>
       <div id="adminAdsSection" style="display:none;"><div id="adminAdsList"></div><button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addAdminItem('ads')">➕ افزودن تبلیغ جدید</button></div>
-      <div id="adminOrdersSection" style="display:none;"><div id="adminOrdersList"></div></div>
-      <div id="adminTicketsSection" style="display:none;"><div id="adminTicketsList"></div></div>
       <button class="back-btn" onclick="goToShop()">بازگشت به فروشگاه</button>
     </div>
 
@@ -300,7 +278,7 @@
   <script>
     const LS_KEYS = {
       coinPacks: 'shop_coinPacks', accounts: 'shop_accounts', ads: 'shop_ads',
-      orders: 'shop_orders', tickets: 'shop_tickets', settings: 'shop_settings',
+      orders: 'shop_orders', settings: 'shop_settings',
       users: 'shop_users', currentUser: 'shop_currentUser'
     };
     function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {} }
@@ -330,7 +308,6 @@
     ]);
     let cart = [];
     let orders = load(LS_KEYS.orders, []);
-    let tickets = load(LS_KEYS.tickets, []);
     let savedUsers = load(LS_KEYS.users, []);
     let settings = load(LS_KEYS.settings, { globalDiscount: 0, totalCoinBalance: 100000 });
     let currentUser = load(LS_KEYS.currentUser, { username: '', rubika: '', gameId: '' });
@@ -341,14 +318,14 @@
     let currentCartTab = 'main';
     let pendingAddAccountMode = false;
 
-    // ⚠️⚠️⚠️ اینجا آدرس فرم‌اسپری خودت را بگذار ⚠️⚠️⚠️
+    // ⚠️ آدرس فرم‌اسپری شما
     const FORMSPREE_URL = 'https://formspree.io/f/xoewdjvp';
 
     function formatPrice(price) { return Math.round(price).toLocaleString('fa-IR') + ' تومان'; }
     function genOrderCode() { return 'ORD-' + Date.now().toString().slice(-8); }
     function persistAll() {
       save(LS_KEYS.coinPacks, coinPacks); save(LS_KEYS.accounts, accounts); save(LS_KEYS.ads, ads);
-      save(LS_KEYS.orders, orders); save(LS_KEYS.tickets, tickets); save(LS_KEYS.users, savedUsers);
+      save(LS_KEYS.orders, orders); save(LS_KEYS.users, savedUsers);
       save(LS_KEYS.settings, { globalDiscount, totalCoinBalance }); save(LS_KEYS.currentUser, currentUser);
     }
     function effectiveDiscount(itemDiscount) { return Math.max(itemDiscount || 0, globalDiscount || 0); }
@@ -611,7 +588,6 @@
       let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const orderCode = genOrderCode();
 
-      // ساخت FormData برای ارسال به Formspree
       const formData = new FormData();
       formData.append('کد خرید', orderCode);
       formData.append('نام کاربری', currentUser.username);
@@ -639,9 +615,7 @@
             total: Math.round(total),
             discount: globalDiscount,
             receipt: { fullName, phone, date: receiptData.date, time: receiptData.time },
-            date: new Date().toLocaleString('fa-IR'),
-            status: 'pending',
-            adminMsg: ''
+            date: new Date().toLocaleString('fa-IR')
           });
           persistAll();
 
@@ -704,85 +678,38 @@
       renderAccountSwitcher();
     }
 
-    function statusLabel(s) {
-      if (s === 'paid') return { text: 'پرداخت شده', cls: 'status-paid' };
-      if (s === 'rejected') return { text: 'رد شده', cls: 'status-rejected' };
-      if (s === 'delayed') return { text: 'تأخیر افتاده', cls: 'status-delayed' };
-      return { text: 'در انتظار بررسی', cls: 'status-pending' };
-    }
-    function ticketStatusLabel(s) {
-      if (s === 'answered') return { text: 'پاسخ داده شده', cls: 'status-paid' };
-      if (s === 'rejected') return { text: 'رد شده', cls: 'status-rejected' };
-      return { text: 'در انتظار بررسی', cls: 'status-pending' };
-    }
     function renderMyOrders() {
       const sec = document.getElementById('myOrdersSection');
       const myOrders = orders.filter(o => o.user.rubika === currentUser.rubika && o.user.username === currentUser.username);
       if (myOrders.length === 0) { sec.innerHTML = '<div class="empty-cart">📦 هنوز خریدی ثبت نکرده‌اید</div>'; return; }
       sec.innerHTML = myOrders.slice().reverse().map(o => {
-        const st = statusLabel(o.status);
         return `
-          <div class="order-card">
-            <div class="order-header"><strong>🧾 کد خرید: ${o.code}</strong><span style="font-size:11px;color:#64748b;">${o.date}</span></div>
-            <div class="order-row"><b>💰 مبلغ نهایی:</b> ${formatPrice(o.total)} ${o.discount > 0 ? `(تخفیف کل ${o.discount}%)` : ''}</div>
-            <div class="order-row"><b>📦 محصولات:</b><br>${o.items.map(i => `• ${i.title} × ${i.qty}`).join('<br>')}</div>
-            <div><span class="status-badge ${st.cls}">${st.text}</span></div>
-            ${o.receipt ? `<div class="support-msg"><b>🧾 رسید واریز:</b><br>نام: ${o.receipt.fullName}<br>تلفن: ${o.receipt.phone}<br>تاریخ: ${o.receipt.date} - ساعت: ${o.receipt.time}</div>` : ''}
-            ${o.adminMsg ? `<div class="support-msg"><b>📩 پیام مدیریت:</b> ${o.adminMsg}</div>` : ''}
+          <div class="order-card" style="background:rgba(255,255,255,0.55);backdrop-filter:blur(10px);border-radius:18px;padding:14px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.7);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;border-bottom:1px dashed rgba(203,213,225,0.7);padding-bottom:8px;flex-wrap:wrap;gap:6px;">
+              <strong style="color:#1d4ed8;font-size:14px;">🧾 کد خرید: ${o.code}</strong>
+              <span style="font-size:11px;color:#64748b;">${o.date}</span>
+            </div>
+            <div style="font-size:13px;color:#334155;margin-bottom:4px;"><b style="color:#1d4ed8;">💰 مبلغ نهایی:</b> ${formatPrice(o.total)} ${o.discount > 0 ? `(تخفیف کل ${o.discount}%)` : ''}</div>
+            <div style="font-size:13px;color:#334155;margin-bottom:4px;"><b style="color:#1d4ed8;">📦 محصولات:</b><br>${o.items.map(i => `• ${i.title} × ${i.qty}`).join('<br>')}</div>
+            <div class="support-msg" style="margin-top:8px;">🔔 برای دریافت وضعیت سفارش خود، به آیدی <a href="https://rubika.ir/AnimaliShopbot" target="_blank" style="color:#1d4ed8;font-weight:800;text-decoration:none;">@AnimaliShopbot</a> در روبیکا پیام دهید.</div>
           </div>`;
       }).join('');
     }
 
-    let ticketFormOpen = false;
     function renderSupport() {
       const sec = document.getElementById('supportSection');
-      const myTickets = tickets.filter(t => t.user.rubika === currentUser.rubika && t.user.username === currentUser.username);
       sec.innerHTML = `
-        <button class="btn-primary" style="background:rgba(220,38,38,0.9);margin-bottom:14px;" onclick="toggleTicketForm()">➕ ساخت تیکت جدید</button>
-        <div id="ticketFormBox" style="display:${ticketFormOpen ? 'block' : 'none'};">
-          <div class="form-group"><label>نام تیکت</label><input type="text" id="ticketName" placeholder="مثلاً مشکل در خرید"></div>
-          <div class="form-group"><label>کد پیگیری خرید</label><input type="text" id="ticketOrderCode" placeholder="مثلاً ORD-12345678"></div>
-          <div class="form-group"><label>متن توضیحات</label><textarea id="ticketText" placeholder="مشکل خود را بنویسید..."></textarea></div>
-          <button class="btn-primary" onclick="submitTicket()">ثبت تیکت</button>
-          <button class="back-btn" onclick="toggleTicketForm()">انصراف</button>
+        <div class="order-card" style="text-align:center;padding:30px 20px;">
+          <div style="font-size:50px;margin-bottom:16px;">🎧</div>
+          <h3 style="color:#1d4ed8;margin-bottom:12px;">پشتیبانی انیمالی شاپ</h3>
+          <p style="color:#475569;font-size:15px;line-height:1.8;margin-bottom:20px;">
+            برای ارتباط با پشتیبانی، لطفاً پیام خود را به آیدی زیر در روبیکا ارسال کنید:
+          </p>
+          <a href="https://rubika.ir/AnimaliShopbot" target="_blank" style="display:inline-block;background:#2563eb;color:#fff;padding:14px 28px;border-radius:40px;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 8px 20px rgba(37,99,235,0.3);">
+            @AnimaliShopbot
+          </a>
         </div>
-        <h3 style="margin-top:16px;">🎫 تیکت‌های من</h3>
-        <div id="myTicketsList">${myTickets.length === 0 ? '<div class="empty-cart">هنوز تیکتی ثبت نکرده‌اید</div>' : myTickets.slice().reverse().map(t => {
-          const st = ticketStatusLabel(t.status);
-          return `
-          <div class="ticket-card">
-            <div class="ticket-title">${t.name}</div>
-            <div class="ticket-meta">📅 ${t.date} · کد خرید: ${t.orderCode || '—'}</div>
-            <div class="ticket-body">${t.text}</div>
-            <div style="margin-top:6px;"><span class="status-badge ${st.cls}">${st.text}</span></div>
-            ${t.reply ? `<div class="ticket-reply"><b>📩 پاسخ پشتیبانی:</b><br>${t.reply}</div>` : ''}
-          </div>`;
-        }).join('')}</div>
       `;
-    }
-    function toggleTicketForm() { ticketFormOpen = !ticketFormOpen; renderSupport(); }
-    async function submitTicket() {
-      const name = document.getElementById('ticketName').value.trim();
-      const orderCode = document.getElementById('ticketOrderCode').value.trim();
-      const text = document.getElementById('ticketText').value.trim();
-      if (!name || !text) { alert('نام تیکت و متن توضیحات الزامی است'); return; }
-
-      // ارسال تیکت به فرم‌اسپری هم
-      const formData = new FormData();
-      formData.append('نوع', 'تیکت پشتیبانی');
-      formData.append('نام تیکت', name);
-      formData.append('کد پیگیری خرید', orderCode);
-      formData.append('متن توضیحات', text);
-      formData.append('نام کاربری', currentUser.username);
-      formData.append('آیدی روبیکا', currentUser.rubika);
-      formData.append('شناسه بازی', currentUser.gameId);
-
-      try {
-        await fetch(FORMSPREE_URL, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
-      } catch (e) { /* اگه اینترنت قطع بود، تیکت بازم توی localStorage ذخیره می‌شه */ }
-
-      tickets.push({ id: Date.now(), name, orderCode, text, user: { ...currentUser }, date: new Date().toLocaleString('fa-IR'), reply: '', status: 'pending' });
-      persistAll(); ticketFormOpen = false; renderSupport(); alert('✅ تیکت با موفقیت ثبت شد');
     }
 
     function renderAccountSwitcher() {
@@ -830,15 +757,11 @@
       document.getElementById('adminCoinsSection').style.display = tab === 'coins' ? 'block' : 'none';
       document.getElementById('adminAccountsSection').style.display = tab === 'accounts' ? 'block' : 'none';
       document.getElementById('adminAdsSection').style.display = tab === 'ads' ? 'block' : 'none';
-      document.getElementById('adminOrdersSection').style.display = tab === 'orders' ? 'block' : 'none';
-      document.getElementById('adminTicketsSection').style.display = tab === 'tickets' ? 'block' : 'none';
-      if (tab === 'orders') renderAdminOrders();
-      if (tab === 'tickets') renderAdminTickets();
     }
     function renderAdmin() {
       document.getElementById('totalCoinBalance').value = totalCoinBalance;
       document.getElementById('globalDiscount').value = globalDiscount;
-      renderAdminCoins(); renderAdminAccounts(); renderAdminAds(); renderAdminOrders(); renderAdminTickets();
+      renderAdminCoins(); renderAdminAccounts(); renderAdminAds();
     }
     function updateTotalCoinBalance(val) { totalCoinBalance = parseInt(val) || 0; persistAll(); renderCoins(); }
     function updateGlobalDiscount(val) { globalDiscount = Math.min(100, Math.max(0, parseInt(val) || 0)); persistAll(); renderAll(); if (document.getElementById('cartPage').classList.contains('active') && currentCartTab === 'main') renderCart(); }
@@ -881,69 +804,7 @@
           </div>
         </div>`).join('');
     }
-    function renderAdminOrders() {
-      const list = document.getElementById('adminOrdersList');
-      if (orders.length === 0) { list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:30px;">هیچ سفارشی ثبت نشده است</div>'; return; }
-      list.innerHTML = orders.slice().reverse().map(o => {
-        const st = statusLabel(o.status);
-        return `
-          <div class="order-card">
-            <div class="order-header"><strong>🧾 ${o.code}</strong><span style="font-size:11px;color:#64748b;">${o.date}</span></div>
-            <div class="order-row"><b>👤 نام کاربری:</b> ${o.user.username}</div>
-            <div class="order-row"><b>📱 آیدی روبیکا:</b> ${o.user.rubika}</div>
-            <div class="order-row"><b>🎮 شناسه بازی:</b> ${o.user.gameId}</div>
-            <div class="order-row"><b>💰 مبلغ نهایی:</b> ${formatPrice(o.total)} ${o.discount > 0 ? `(تخفیف ${o.discount}%)` : ''}</div>
-            <div class="order-row"><b>📦 محصولات:</b><br>${o.items.map(i => `• ${i.title} × ${i.qty} = ${formatPrice(i.price * i.qty)}`).join('<br>')}</div>
-            ${o.receipt ? `<div class="order-row" style="background:rgba(239,246,255,0.6);padding:8px;border-radius:10px;margin-top:6px;"><b>🧾 رسید واریز:</b><br>نام: ${o.receipt.fullName}<br>تلفن: ${o.receipt.phone}<br>تاریخ: ${o.receipt.date}<br>ساعت: ${o.receipt.time}</div>` : ''}
-            <div style="margin-top:10px; border-top:1px dashed rgba(203,213,225,0.7); padding-top:10px;">
-              <div class="admin-row"><label>وضعیت:</label>
-                <select onchange="setOrderStatus(${o.id}, this.value)">
-                  <option value="pending" ${o.status==='pending'?'selected':''}>در انتظار بررسی</option>
-                  <option value="paid" ${o.status==='paid'?'selected':''}>پرداخت شده</option>
-                  <option value="rejected" ${o.status==='rejected'?'selected':''}>رد شده</option>
-                  <option value="delayed" ${o.status==='delayed'?'selected':''}>تأخیر افتاده</option>
-                </select>
-              </div>
-              <div class="admin-row"><label>پیام به خریدار:</label><input type="text" value="${o.adminMsg || ''}" placeholder="متن پیام..." onchange="setOrderMsg(${o.id}, this.value)"></div>
-              <div><span class="status-badge ${st.cls}">${st.text}</span></div>
-            </div>
-          </div>`;
-      }).join('');
-    }
-    function renderAdminTickets() {
-      const list = document.getElementById('adminTicketsList');
-      if (tickets.length === 0) { list.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:30px;">هیچ تیکتی ثبت نشده است</div>'; return; }
-      list.innerHTML = tickets.slice().reverse().map(t => {
-        const st = ticketStatusLabel(t.status);
-        return `
-        <div class="ticket-card">
-          <div class="ticket-title">🎫 ${t.name}</div>
-          <div class="ticket-meta">📅 ${t.date}</div>
-          <div class="order-row"><b>👤 نام کاربری:</b> ${t.user.username}</div>
-          <div class="order-row"><b>📱 آیدی روبیکا:</b> ${t.user.rubika}</div>
-          <div class="order-row"><b>🎮 شناسه بازی:</b> ${t.user.gameId}</div>
-          <div class="order-row"><b>🧾 کد پیگیری خرید:</b> ${t.orderCode || '—'}</div>
-          <div class="ticket-body">${t.text}</div>
-          ${t.reply ? `<div class="ticket-reply"><b>پاسخ شما:</b><br>${t.reply}</div>` : ''}
-          <div class="admin-row" style="margin-top:8px;"><label>وضعیت:</label>
-            <select onchange="setTicketStatus(${t.id}, this.value)">
-              <option value="pending" ${t.status==='pending'?'selected':''}>در انتظار بررسی</option>
-              <option value="answered" ${t.status==='answered'?'selected':''}>پاسخ داده شده</option>
-              <option value="rejected" ${t.status==='rejected'?'selected':''}>رد شده</option>
-            </select>
-          </div>
-          <div class="admin-row"><label>پاسخ:</label><input type="text" value="${t.reply || ''}" placeholder="پاسخ به تیکت..." onchange="setTicketReply(${t.id}, this.value)"></div>
-          <div><span class="status-badge ${st.cls}">${st.text}</span></div>
-        </div>`;
-      }).join('');
-    }
-    function setOrderStatus(id, status) { const o = orders.find(x => x.id === id); if (o) { o.status = status; persistAll(); renderAdminOrders(); } }
-    function setOrderMsg(id, msg) { const o = orders.find(x => x.id === id); if (o) { o.adminMsg = msg; persistAll(); renderAdminOrders(); } }
-    function setTicketStatus(id, status) { const t = tickets.find(x => x.id === id); if (t) { t.status = status; persistAll(); renderAdminTickets(); } }
-    function setTicketReply(id, reply) {
-      const t = tickets.find(x => x.id === id);
-      if (t) { t.reply = reply; if (reply && t.status === 'pending') t.status = 'answered'; persistAll(); renderAdminTickets(); }
-    }
+
     function updateCoin(i, field, val) { coinPacks[i][field] = parseInt(val) || 0; persistAll(); renderCoins(); }
     function toggleCoin(i) { coinPacks[i].available = !coinPacks[i].available; persistAll(); renderCoins(); renderAdminCoins(); }
     function deleteCoin(i) { if (!confirm('حذف شود؟')) return; coinPacks.splice(i, 1); persistAll(); renderCoins(); renderAdminCoins(); }
@@ -957,6 +818,22 @@
       if (type === 'coins') { coinPacks.push({ amount: 1000, price: 4000, available: true, discount: 0 }); persistAll(); renderCoins(); renderAdminCoins(); }
       else if (type === 'accounts') { accounts.push({ name: 'اکانت جدید', price: 100000, available: true, discount: 0 }); persistAll(); renderAccounts(); renderAdminAccounts(); }
       else { ads.push({ name: 'تبلیغ جدید', price: 100000, available: true, discount: 0 }); persistAll(); renderAds(); renderAdminAds(); }
+    }
+
+    function resetAll() {
+      if (!confirm('⚠️ هشدار! آیا مطمئن هستید؟\nتمام اکانت‌های ثبت شده، سفارش‌ها و تنظیمات پاک می‌شوند و پنل مدیریت غیرفعال می‌شود.')) return;
+      
+      // پاک کردن حافظه لوکال استوریج
+      localStorage.removeItem(LS_KEYS.users);
+      localStorage.removeItem(LS_KEYS.currentUser);
+      localStorage.removeItem(LS_KEYS.orders);
+      localStorage.removeItem(LS_KEYS.settings);
+      localStorage.removeItem(LS_KEYS.coinPacks);
+      localStorage.removeItem(LS_KEYS.accounts);
+      localStorage.removeItem(LS_KEYS.ads);
+
+      alert('✅ تمام اطلاعات پاک شد. صفحه رفرش می‌شود.');
+      window.location.reload();
     }
 
     window.onload = function() {
