@@ -26,7 +26,6 @@
       --accent-dark: #ea580c;
       --accent-light: #fb923c;
     }
-
     body.dark-mode {
       --bg-gradient: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
       --app-bg: rgba(30,30,30,0.7);
@@ -42,17 +41,34 @@
       --bubble-bg: rgba(30,30,30,0.6);
       --bubble-border: rgba(255,255,255,0.1);
     }
-
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Vazirmatn',sans-serif; -webkit-tap-highlight-color:transparent; }
     body {
       background: var(--bg-gradient); background-attachment: fixed;
       min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; color:var(--text-main); transition: background 0.4s, color 0.4s;
     }
-    
+    #initialLoader {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(15,15,15,0.6);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      animation: hideLoaderAuto 2s forwards;
+      pointer-events: none;
+    }
+    @keyframes hideLoaderAuto {
+      0% { opacity: 1; visibility: visible; }
+      80% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+    .loader-spinner {
+      width: 60px; height: 60px; border-radius: 50%;
+      border: 5px solid rgba(249,115,22,0.25);
+      border-top-color: #f97316;
+      animation: spin 0.9s linear infinite;
+    }
+    .loader-text { color: #fed7aa; font-weight: 800; margin-top: 16px; font-size: 15px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
     .global-header { width:100%; max-width:500px; display:flex; align-items:center; justify-content:center; margin-bottom:12px; padding:0 4px; }
     .header-image { max-height:60px; width:auto; object-fit:contain; border-radius:12px; }
-
-    /* بنر تبلیغاتی قابل سوایپ */
     .ad-banner-wrapper { width:100%; max-width:500px; margin-bottom:12px; padding:0 4px; position:relative; overflow:hidden; }
     .ad-slider-track { display:flex; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
     .ad-slide { flex:0 0 100%; padding:0 2px; }
@@ -61,7 +77,7 @@
       background: var(--app-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--app-border); border-radius: 16px; padding: 10px 14px;
       cursor: pointer; transition: 0.2s; text-decoration: none; color: var(--text-main);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06); animation: fadeSlide 0.4s ease;
     }
     .ad-banner:active { transform: scale(0.98); }
     .ad-banner img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
@@ -70,7 +86,6 @@
     .ad-dots { display:flex; justify-content:center; gap:6px; margin-top:6px; }
     .ad-dot { width:6px; height:6px; border-radius:50%; background:rgba(255,150,60,0.3); transition:0.2s; }
     .ad-dot.active { background:var(--accent); width:18px; border-radius:3px; }
-
     .app-container {
       width:100%; max-width:500px; background:var(--app-bg); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
       border-radius:40px; padding:20px 16px 110px 16px;
@@ -79,15 +94,12 @@
     }
     .page { display:none; animation:fadeSlide 0.4s ease; }
     .page.active { display:block; }
-    
     @keyframes fadeSlide { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
     @keyframes scaleIn { from{opacity:0;transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
     @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.05)} 100%{transform:scale(1)} }
     @keyframes toastIn { from{opacity:0; transform:translateY(-20px) scale(0.95)} to{opacity:1; transform:translateY(0) scale(1)} }
     @keyframes toastOut { from{opacity:1; transform:translateY(0) scale(1)} to{opacity:0; transform:translateY(-20px) scale(0.95)} }
-    
     h2,h3 { font-weight:700; color:var(--text-title); margin-bottom:16px; text-align:center; }
-    
     .toast-container {
       position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
       z-index: 9999; display: flex; flex-direction: column; gap: 10px;
@@ -105,7 +117,6 @@
     .toast.info { border-color: rgba(249,115,22,0.6); color: #ea580c; }
     body.dark-mode .toast.info { color: #fb923c; }
     .toast.hide { animation: toastOut 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
-
     .form-group { margin-bottom:16px; position:relative; }
     .form-group label { display:block; font-size:14px; margin-bottom:6px; color:var(--text-muted); font-weight:600; }
     .form-group input, .form-group textarea {
@@ -117,17 +128,15 @@
     .form-group.error input, .form-group.error textarea { border-color:#dc2626 !important; background:rgba(254,226,226,0.2); }
     .error-msg { color:#dc2626; font-size:11px; margin-top:4px; display:none; font-weight:600; }
     .form-group.error .error-msg { display:block; }
-
-    .btn-primary { 
-      background: var(--btn-bg); border:none; color:#fff; font-weight:800; font-size:18px; 
-      padding:16px; border-radius:40px; width:100%; cursor:pointer; 
-      box-shadow: var(--btn-shadow); transition: all 0.3s ease; 
+    .btn-primary {
+      background: var(--btn-bg); border:none; color:#fff; font-weight:800; font-size:18px;
+      padding:16px; border-radius:40px; width:100%; cursor:pointer;
+      box-shadow: var(--btn-shadow); transition: all 0.3s ease;
       margin-top:8px; backdrop-filter:blur(6px); position:relative; overflow:hidden;
     }
     .btn-primary::after { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition:0.5s; }
     .btn-primary:hover::after { left:100%; }
     .btn-primary:active { transform:scale(0.96); box-shadow:0 4px 10px rgba(249,115,22,0.2); }
-    
     .bubble-wrapper {
       position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
       width:calc(100% - 60px); max-width:380px;
@@ -139,15 +148,14 @@
       box-shadow:0 8px 24px rgba(0,0,0,0.15), 0 0 0 1px var(--bubble-border);
       border:1px solid var(--bubble-border); transition: background 0.3s;
     }
-    .bubble-btn { 
-      background:transparent; border:none; color:var(--text-muted); 
-      display:flex; align-items:center; justify-content:center; 
-      width:40px; height:40px; border-radius:50%; cursor:pointer; transition:0.3s; 
+    .bubble-btn {
+      background:transparent; border:none; color:var(--text-muted);
+      display:flex; align-items:center; justify-content:center;
+      width:40px; height:40px; border-radius:50%; cursor:pointer; transition:0.3s;
     }
     .bubble-btn img { width:22px; height:22px; object-fit:contain; }
     .bubble-btn.active { background:rgba(249,115,22,0.9); transform:scale(1.1); }
     .bubble-btn.active img { filter:brightness(0) invert(1); }
-    
     .settings-circle {
       width:46px; height:46px; border-radius:50%;
       background:var(--bubble-bg); backdrop-filter:blur(20px);
@@ -157,11 +165,77 @@
     }
     .settings-circle img { width:24px; height:24px; object-fit:contain; }
     .settings-circle:active { transform:scale(0.9); }
-
+    /* ========== نوار جستجوی شیشه‌ای ========== */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 30px;
+      padding: 10px 18px;
+      margin-bottom: 8px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255,255,255,0.25);
+      transition: 0.3s;
+    }
+    body.dark-mode .search-box {
+      background: rgba(30, 30, 30, 0.55);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(249,115,22,0.15), 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input::placeholder { color: var(--text-muted); }
+    .search-box .search-icon {
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      transition: 0.3s;
+    }
+    body.dark-mode .search-box .search-icon { color: #fff; }
+    .search-result-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .search-result-bar.show { display: flex; }
+    .search-result-bar .clear-search {
+      background: rgba(220,38,38,0.12);
+      color: #dc2626;
+      border: 1px solid rgba(220,38,38,0.3);
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: 0.2s;
+    }
+    .search-result-bar .clear-search:active { transform: scale(0.9); }
     .shop-tabs { display:flex; gap:12px; margin-bottom:18px; background:var(--card-bg); backdrop-filter:blur(10px); padding:6px; border-radius:50px; border:1px solid var(--input-border); }
     .shop-tab { flex:1; text-align:center; padding:12px; border-radius:40px; background:transparent; border:none; color:var(--text-muted); font-weight:700; font-size:16px; cursor:pointer; transition:0.3s; }
     .shop-tab.active { background:var(--btn-bg); color:#fff; box-shadow:0 4px 10px rgba(249,115,22,0.3); }
-
     .discount-banner {
       background:rgba(255,237,213,0.85); backdrop-filter:blur(10px); color:#c2410c;
       border:1.5px solid rgba(249,115,22,0.5); border-radius:20px; padding:12px 16px;
@@ -169,12 +243,9 @@
       animation:pop 0.5s ease;
     }
     .discount-banner.show { display:block; }
-
     .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
-    
     .tab-content-anim { animation: tabFadeIn 0.4s ease forwards; }
     @keyframes tabFadeIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
     .coin-card-wrapper { perspective: 1000px; height: 270px; position: relative; }
     .coin-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; }
     .coin-card-wrapper.flipped .coin-card-inner { transform: rotateY(180deg); }
@@ -187,16 +258,13 @@
     }
     .coin-card-back { transform: rotateY(180deg); background: rgba(180, 90, 30, 0.4); justify-content: center; align-items: center; padding: 16px; overflow-y: auto; }
     .coin-card-back p { font-size: 13px; line-height: 1.8; color: var(--text-main); text-align: center; font-weight: 700; }
-
     .product-img-container { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
     .product-img { width:100%; height:100%; object-fit:contain; border-radius:12px; }
-
     .coin-amount { font-size:18px; font-weight:900; color:var(--accent-dark); margin-bottom:4px; line-height: 1.3; }
     body.dark-mode .coin-amount { color: var(--accent-light); }
     .coin-price { font-size:14px; color:var(--text-muted); margin-bottom:8px; }
     .price-old { text-decoration:line-through; color:#94a3b8; font-size:12px; margin-left:4px; }
     .price-discount-tag { display:inline-block; background:#16a34a; color:#fff; font-size:10px; font-weight:800; padding:2px 8px; border-radius:10px; margin-top:2px; }
-    
     .info-btn {
       position:absolute; top:8px; left:8px; width:26px; height:26px; border-radius:50%;
       background:#fff; color:var(--accent-dark); border:1px solid #fed7aa; font-weight:900; font-size:14px;
@@ -204,7 +272,6 @@
       transition:0.3s; z-index:10;
     }
     .info-btn.active { background:#dc2626; color:#fff; border-color:#dc2626; }
-    
     .close-back-btn {
       position: absolute; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 50%;
       background: #dc2626; color: #fff; border: 2px solid #fff; font-weight: 900; font-size: 16px;
@@ -213,17 +280,15 @@
       transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     .coin-card-wrapper.flipped .close-back-btn { transform: scale(1); transition-delay: 0.3s; }
-
-    .btn-add { 
-      background:var(--btn-bg); border:none; color:#fff; font-weight:800; 
-      padding:10px 8px; border-radius:40px; font-size:13px; cursor:pointer; 
-      width:100%; transition: all 0.3s ease; box-shadow:0 4px 10px rgba(249,115,22,0.25); 
+    .btn-add {
+      background:var(--btn-bg); border:none; color:#fff; font-weight:800;
+      padding:10px 8px; border-radius:40px; font-size:13px; cursor:pointer;
+      width:100%; transition: all 0.3s ease; box-shadow:0 4px 10px rgba(249,115,22,0.25);
       position:relative; z-index:5; margin-top: auto;
     }
     .btn-add:active { transform:scale(0.95); }
     .btn-disabled { background:rgba(203,213,225,0.8); color:#64748b; cursor:not-allowed; box-shadow:none; }
     .badge-unavailable { position:absolute; top:10px; right:-30px; background:#dc2626; color:#fff; font-size:10px; font-weight:800; padding:4px 30px; transform:rotate(45deg); z-index:5; }
-
     .cart-item { background:var(--card-bg); backdrop-filter:blur(10px); border-radius:20px; padding:14px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; border:1px solid var(--card-border); flex-wrap:wrap; gap:8px; animation:scaleIn 0.3s ease; }
     .cart-info { flex:1; min-width:120px; }
     .cart-title { font-weight:700; color:var(--accent-dark); font-size:15px; }
@@ -235,23 +300,18 @@
     .qty-num { min-width:24px; text-align:center; font-weight:700; }
     .remove-btn { background:transparent; border:none; color:#dc2626; font-size:22px; cursor:pointer; padding:0 6px; transition:0.2s; }
     .remove-btn:active { transform:scale(1.2); }
-    
     .discount-code-box { display: flex; gap: 8px; margin-bottom: 16px; }
     .discount-code-box input { flex: 1; padding: 12px 16px; border: 1.5px solid var(--input-border); border-radius: 30px; background: var(--input-bg); color: var(--text-main); font-size: 14px; outline: none; }
     .discount-code-box button { padding: 12px 20px; border-radius: 30px; border: none; background: var(--btn-bg); color: #fff; font-weight: 700; cursor: pointer; }
     .discount-code-box button:active { transform: scale(0.95); }
     .applied-discount-msg { background: rgba(220,252,231,0.85); color: #15803d; border-radius: 14px; padding: 8px 14px; font-size: 13px; font-weight: 700; margin-bottom: 12px; display: none; text-align: center; }
-
     .empty-cart { text-align:center; color:var(--text-muted); padding:40px 0; font-size:15px; display:flex; flex-direction:column; align-items:center; gap:20px; }
     .empty-shop-btn { background:var(--btn-bg); color:#fff; border:none; padding:14px 30px; border-radius:40px; font-size:15px; font-weight:800; cursor:pointer; box-shadow:var(--btn-shadow); transition:0.3s; }
     .empty-shop-btn:active { transform:scale(0.96); }
-
     .total-price { background:var(--card-bg); backdrop-filter:blur(10px); border-radius:30px; padding:16px 20px; display:flex; justify-content:space-between; margin:16px 0; font-weight:800; border:1px solid var(--input-border); }
     .total-price span:last-child { color:var(--accent-dark); }
     body.dark-mode .total-price span:last-child { color: var(--accent-light); }
-
     .payment-card { background:var(--card-bg); backdrop-filter:blur(12px); border-radius:28px; padding:20px; margin-top:10px; border:1px solid var(--input-border); animation:fadeSlide 0.4s ease; }
-    
     .card-number-box {
       display:flex; align-items:center; gap:10px;
       background:rgba(255,237,213,0.35);
@@ -277,14 +337,11 @@
       display:flex; align-items:center; gap:6px;
     }
     .copy-btn:active { transform:scale(0.93); }
-
     .back-btn { background:transparent; border:1.5px solid var(--input-border); color:var(--text-muted); padding:10px 20px; border-radius:30px; font-size:14px; font-weight:700; cursor:pointer; margin-top:16px; width:100%; transition:0.2s; }
     .back-btn:active { transform:scale(0.98); }
-
     .admin-tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
     .admin-tab { flex:1; min-width:70px; padding:10px; border-radius:30px; border:1.5px solid var(--input-border); background:var(--card-bg); color:var(--text-muted); font-weight:700; font-size:13px; cursor:pointer; transition:0.2s; }
     .admin-tab.active { background:var(--btn-bg); color:#fff; border-color:transparent; box-shadow:0 4px 10px rgba(249,115,22,0.3); }
-    
     .admin-item { background:var(--admin-item-bg); backdrop-filter:blur(8px); border-radius:18px; padding:12px; margin-bottom:10px; border:1px solid var(--card-border); animation:scaleIn 0.2s ease; }
     .admin-row { display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap; }
     .admin-row input[type="text"], .admin-row input[type="number"], .admin-row select { flex:1; min-width:70px; padding:8px 10px; border:1.5px solid var(--input-border); border-radius:20px; font-size:13px; outline:none; background:var(--input-bg); color:var(--text-main); }
@@ -304,7 +361,6 @@
     .discount-box label { font-size:13px; font-weight:700; color:#9a3412; display:block; margin-bottom:6px; }
     body.dark-mode .discount-box label { color: #fed7aa; }
     .discount-box input { width:100%; padding:10px 14px; border:1.5px solid rgba(249,115,22,0.5); border-radius:20px; font-size:15px; outline:none; background:var(--input-bg); color:var(--text-main); }
-
     .cart-top-btns { display:flex; gap:10px; margin-bottom:16px; }
     .cart-top-btn { flex:1; padding:12px; border-radius:30px; border:none; font-weight:800; font-size:14px; cursor:pointer; color:#fff; transition:0.2s; }
     .cart-top-btn:active { transform:scale(0.97); }
@@ -312,9 +368,7 @@
     .cart-top-btn.green.active { background:rgba(21,128,61,0.95); }
     .cart-top-btn.red { background:rgba(220,38,38,0.9); }
     .cart-top-btn.red.active { background:rgba(185,28,28,0.95); }
-
     .support-msg { background:var(--card-bg); border-radius:14px; padding:10px 14px; margin-top:8px; border:1px dashed var(--input-border); font-size:13px; color:var(--text-muted); }
-    
     .picker-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.55); backdrop-filter:blur(4px); z-index:300; align-items:center; justify-content:center; padding:16px; }
     .picker-overlay.open { display:flex; animation:fadeIn 0.2s ease; }
     .picker-box { background:var(--app-bg); backdrop-filter:blur(20px); border-radius:28px; padding:16px; max-width:380px; width:100%; border:1px solid var(--app-border); animation:scaleIn 0.3s ease; }
@@ -335,56 +389,45 @@
     .picker-display { background:var(--input-bg); border:1.5px solid var(--input-border); border-radius:30px; padding:14px 18px; font-size:15px; color:var(--text-main); cursor:pointer; text-align:center; }
     .picker-display.filled { color:var(--accent-dark); font-weight:700; }
     body.dark-mode .picker-display.filled { color: var(--accent-light); }
-    
     .settings-section { display:none; }
     .settings-section.active { display:block; }
     .settings-menu { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
     .settings-menu-btn { background:var(--card-bg); border:1.5px solid var(--input-border); padding:14px; border-radius:20px; font-size:15px; font-weight:700; color:var(--text-main); cursor:pointer; text-align:right; display:flex; justify-content:space-between; align-items:center; transition:0.2s; }
     .settings-menu-btn:active { background:rgba(249,115,22,0.1); }
     .settings-menu-btn.active { border-color:var(--accent); box-shadow:0 0 0 2px rgba(249,115,22,0.2); }
-
     .profile-header { display:flex; align-items:center; gap:16px; margin-bottom:24px; background:var(--card-bg); padding:16px; border-radius:24px; border:1px solid var(--input-border); }
     .profile-pic { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid #fff; box-shadow:0 4px 10px rgba(0,0,0,0.1); background:#ccc; }
     .profile-name { font-size:18px; font-weight:900; color:var(--text-title); }
-
     .about-text { background:var(--card-bg); padding:16px; border-radius:20px; font-size:14px; line-height:1.8; border:1px solid var(--input-border); }
     .about-text a { color:var(--accent-dark); font-weight:800; text-decoration:none; }
     body.dark-mode .about-text a { color: var(--accent-light); }
-
     .faq-item { background:var(--card-bg); border:1px solid var(--input-border); border-radius:16px; margin-bottom:10px; overflow:hidden; }
     .faq-q { padding:14px; font-weight:800; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
     .faq-a { padding:0 14px; max-height:0; overflow:hidden; transition:0.3s; font-size:13px; color:var(--text-muted); line-height:1.6; }
     .faq-item.open .faq-a { padding:14px; max-height:200px; }
-
     .channel-item { background:var(--card-bg); border:1px solid var(--input-border); border-radius:16px; padding:16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; transition:0.2s; }
     .channel-item:active { background:rgba(249,115,22,0.1); transform:scale(0.98); }
     .channel-info-col { display:flex; flex-direction:column; gap:6px; }
     .channel-name { font-weight:900; font-size:18px; color:var(--text-title); }
     .channel-id { font-size:13px; color:#8b7f8c; direction:ltr; }
     .channel-exit { background:#dc2626; color:#fff; border:none; padding:8px 16px; border-radius:20px; font-weight:700; cursor:pointer; }
-
     .sell-input-row { display:flex; align-items:center; justify-content:space-between; background:var(--input-bg); padding:10px 16px; border-radius:40px; border:1.5px solid var(--input-border); margin:16px 0; }
     .sell-input-row button { width:40px; height:40px; border-radius:50%; border:none; background:var(--btn-bg); color:#fff; font-size:24px; font-weight:900; cursor:pointer; transition:0.2s; }
     .sell-input-row button:active { transform:scale(0.9); }
     .sell-input-row span { font-size:22px; font-weight:900; color:var(--accent-dark); min-width:80px; text-align:center; }
     body.dark-mode .sell-input-row span { color: var(--accent-light); }
-
     .code-box { width:100%; min-height:100px; background:rgba(15,23,42,0.9); color:#fdba74; font-family:monospace; font-size:12px; padding:12px; border-radius:14px; margin-top:10px; border:1px solid #334155; }
     .copy-code-btn { background:var(--btn-bg); color:#fff; border:none; padding:10px; border-radius:20px; font-weight:700; width:100%; margin-top:8px; cursor:pointer; }
-
     .success-box { background: rgba(220,252,231,0.85); border: 1.5px solid rgba(22,163,74,0.5); border-radius: 24px; padding: 20px; text-align: center; margin-bottom: 20px; animation: pop 0.5s ease; }
     .success-title { color: #15803d; font-size: 18px; font-weight: 900; margin-bottom: 12px; }
     .success-text { color: var(--text-main); font-size: 13px; line-height: 1.9; margin-bottom: 12px; }
-
     .star-rating { display: flex; flex-direction: row-reverse; justify-content: center; gap: 6px; margin: 12px 0; }
     .star-rating .star { font-size: 32px; color: #cbd5e1; cursor: pointer; transition: 0.2s; user-select: none; }
     .star-rating .star.active { color: #fbbf24; text-shadow: 0 0 8px rgba(251,191,36,0.5); }
-
     .order-actions { display: flex; gap: 10px; margin-top: 10px; }
     .order-actions button { flex: 1; padding: 10px; border-radius: 20px; border: none; font-weight: 800; font-size: 12px; cursor: pointer; transition: 0.2s; }
     .order-actions .done { background: rgba(22,163,74,0.9); color: #fff; }
     .order-actions .not-done { background: rgba(220,38,38,0.9); color: #fff; }
-
     @media (max-width: 400px) {
       .coin-amount { font-size:16px; }
       .coin-price { font-size:12px; }
@@ -397,6 +440,11 @@
 </head>
 <body class="dark-mode">
 
+  <div id="initialLoader">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">در حال بارگذاری...</div>
+  </div>
+
   <div class="global-header" id="globalHeader">
     <img id="headerImage" class="header-image" src="" alt="" style="display:none;">
   </div>
@@ -408,7 +456,6 @@
 
   <div class="app-container" id="app">
 
-    <!-- ثبت‌نام / ورود -->
     <div id="authPage" class="page active">
       <h2 id="authTitle">ثبت نام</h2>
       <div class="form-group" id="fg-authUsername">
@@ -428,9 +475,16 @@
       </div>
     </div>
 
-    <!-- فروشگاه -->
     <div id="shopPage" class="page">
       <h2>🛒 فروشگاه</h2>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="shopSearchInput" placeholder="جستجو در محصولات..." oninput="filterShopProducts()">
+      </div>
+      <div class="search-result-bar" id="shopSearchResultBar">
+        <span>نتایج جستجو</span>
+        <button class="clear-search" onclick="clearShopSearch()">×</button>
+      </div>
       <div class="discount-banner" id="shopDiscountBanner">🎉 تخفیف ویژه! <span id="shopDiscountPercent">0</span>% تخفیف روی کل فروشگاه</div>
       <div class="shop-tabs">
         <button class="shop-tab active" onclick="switchShopTab('coins')">💰 سکه</button>
@@ -447,23 +501,36 @@
       </div>
     </div>
 
-    <!-- کانال‌های تبلیغات -->
     <div id="adsChannelsPage" class="page">
       <h2>📢 کانال‌های تبلیغاتی</h2>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="channelSearchInput" placeholder="جستجو در کانال‌ها..." oninput="filterChannels()">
+      </div>
+      <div class="search-result-bar" id="channelSearchResultBar">
+        <span>نتایج جستجو</span>
+        <button class="clear-search" onclick="clearChannelSearch()">×</button>
+      </div>
       <div id="channelsList"></div>
       <button class="back-btn" onclick="goToShop()">بازگشت</button>
     </div>
 
-    <!-- محصولات کانال -->
     <div id="adsProductsPage" class="page">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
         <h2 id="channelTitle" style="margin-bottom:0;">محصولات کانال</h2>
         <button class="channel-exit" onclick="closeChannelAds()">خروج</button>
       </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="adsSearchInput" placeholder="جستجو در محصولات این کانال..." oninput="filterChannelProducts()">
+      </div>
+      <div class="search-result-bar" id="adsSearchResultBar">
+        <span>نتایج جستجو</span>
+        <button class="clear-search" onclick="clearAdsSearch()">×</button>
+      </div>
       <div class="grid-2" id="channelAdsGrid"></div>
     </div>
 
-    <!-- سبد خرید -->
     <div id="cartPage" class="page">
       <h2>🛍️ سبد خرید</h2>
       <div class="cart-top-btns">
@@ -484,7 +551,6 @@
       <div id="supportSection" style="display:none;"></div>
     </div>
 
-    <!-- پرداخت خرید -->
     <div id="paymentPage" class="page">
       <h2>💳 پرداخت خرید</h2>
       <div class="payment-card">
@@ -522,7 +588,6 @@
       </div>
     </div>
 
-    <!-- ثبت خرید موفق + نظر -->
     <div id="successPage" class="page">
       <div class="success-box">
         <div class="success-title">✅ ثبت خرید با موفقیت انجام شد!</div>
@@ -549,7 +614,6 @@
       </div>
     </div>
 
-    <!-- ثبت فروش موفق + نظر -->
     <div id="sellSuccessPage" class="page">
       <div class="success-box">
         <div class="success-title">✅ درخواست فروش سکه با موفقیت ثبت شد!</div>
@@ -576,7 +640,6 @@
       </div>
     </div>
 
-    <!-- پنل فروش سکه -->
     <div id="sellPanelPage" class="page">
       <h2>💰 پنل فروش سکه</h2>
       <div class="payment-card">
@@ -625,7 +688,6 @@
       </div>
     </div>
 
-    <!-- تنظیمات -->
     <div id="settingsPage" class="page">
       <h2>⚙️ تنظیمات</h2>
       <div class="profile-header" id="profileHeader" style="display:none;">
@@ -648,7 +710,6 @@
       <button class="back-btn" onclick="goToShop()">بازگشت به فروشگاه</button>
     </div>
 
-    <!-- پنل مدیریت -->
     <div id="adminPage" class="page">
       <h2>⚙️ پنل مدیریت</h2>
       <div class="admin-tabs">
@@ -659,7 +720,6 @@
         <button class="admin-tab" onclick="switchAdminTab('discount')">تخفیف</button>
         <button class="admin-tab" onclick="switchAdminTab('ui')">ظاهر</button>
       </div>
-      
       <div id="adminCoinsSection">
         <div class="coin-balance-box"><label>💰 موجودی کل سکه من</label><input type="number" id="totalCoinBalance" value="100000" onchange="updateTotalCoinBalance(this.value)"></div>
         <div class="discount-box"><label>🎁 درصد تخفیف کلی فروشگاه (%)</label><input type="number" id="globalDiscount" value="0" min="0" max="100" onchange="updateGlobalDiscount(this.value)"></div>
@@ -670,25 +730,20 @@
         <div id="exportCodeBox" style="display:none; margin-top:10px;">
           <textarea class="code-box" id="exportTextArea" readonly onclick="this.select()"></textarea>
           <button class="copy-code-btn" onclick="copyExportCode()">📋 کپی کد</button>
-          <button class="copy-code-btn" onclick="copyExportCode()">📋 کپی کد</button>
-<button class="copy-code-btn" style="background:rgba(249,115,22,0.9);" onclick="downloadExportCode()">💾 دانلود فایل TXT</button>
         </div>
         <hr style="margin: 20px 0; border-color: var(--input-border);">
         <button class="admin-btn red" style="width:100%;padding:12px;margin-top:8px;" onclick="resetAll()">🗑️ ریست کامل</button>
       </div>
-      
       <div id="adminAccountsSection" style="display:none;">
         <div id="adminAccountsList"></div>
         <button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addAdminItem('accounts')">➕ افزودن اکانت جدید</button>
       </div>
-      
       <div id="adminAdsSection" style="display:none;">
         <button class="admin-btn dark" style="width:100%;padding:12px;margin-bottom:14px;" onclick="toggleAdminChannels()">⚙️ مدیریت کانال‌ها</button>
         <div id="adminChannelsList" style="display:none; margin-bottom:14px;"></div>
         <div id="adminAdsList"></div>
         <button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addAdminItem('ads')">➕ افزودن تبلیغ جدید</button>
       </div>
-      
       <div id="adminSellSection" style="display:none;">
         <div class="coin-balance-box">
           <label>وضعیت فروش سکه</label>
@@ -702,7 +757,6 @@
           <input type="number" id="sellMaxAmount" value="100000" onchange="updateSellMax(this.value)">
         </div>
       </div>
-
       <div id="adminDiscountSection" style="display:none;">
         <h3>🎟️ کدهای تخفیف</h3>
         <div class="coin-balance-box">
@@ -712,7 +766,6 @@
         <div id="adminDiscountCodesList"></div>
         <button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addDiscountCode()">➕ افزودن کد تخفیف جدید</button>
       </div>
-
       <div id="adminUiSection" style="display:none;">
         <h3>🖼️ تنظیمات ظاهر</h3>
         <div class="admin-item">
@@ -747,12 +800,10 @@
             <button class="admin-btn red" onclick="removeGlobalImage('emptyShopBtn')">حذف</button>
           </div>
         </div>
-        
         <h3 style="margin-top:20px;">📢 تبلیغات بنر (اسلایدر)</h3>
         <div id="adminBannersList"></div>
         <button class="admin-btn green" style="width:100%;padding:12px;margin-top:8px;" onclick="addBanner()">➕ افزودن بنر تبلیغاتی جدید</button>
       </div>
-      
       <button class="back-btn" onclick="goToShop()">بازگشت به فروشگاه</button>
     </div>
 
@@ -809,6 +860,8 @@
     };
     function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {} }
     function load(key, fallback) { try { const raw = localStorage.getItem(key); if (raw === null) return fallback; return JSON.parse(raw); } catch(e) { return fallback; } }
+
+    // ⬇️⬇️⬇️ اینجا DEFAULT_DATA خودت رو پیست کن ⬇️⬇️⬇️
 
 const DEFAULT_DATA = {
   "coinPacks": [
@@ -2007,6 +2060,7 @@ function downloadExportCode() {
       if (currentUser) { checkAdminAccess(); goToShop(); }
       else { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById('authPage').classList.add('active'); renderAdBanner(); }
     };
+    
   </script>
 </body>
-</html>
+</html
